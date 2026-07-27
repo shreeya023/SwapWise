@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SWAPWISE— Currency Converter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">SwapWise</div>
+      <div class="tagline">Live Exchange Rates · No Ads · No Clutter</div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="converter">⇄ Convert</button>
+      <button class="tab" data-tab="multi">≋ Multi</button>
+      <button class="tab" data-tab="favorites">★ Saved</button>
+      <button class="tab" data-tab="expenses">₹ Expenses</button>
+      <button class="tab" data-tab="history">⏱ History</button>
+    </div>
+
+    <div class="card">
+      <!-- ═══ CONVERTER ═══ -->
+      <div class="panel active" id="tab-converter">
+        <p class="flabel">Amount</p>
+        <div class="amount-wrap">
+          <input
+            type="number"
+            id="amount"
+            value="1"
+            min="0.01"
+            step="any"
+            placeholder="Enter amount"
+          />
+        </div>
+        <div class="pair-row">
+          <div class="cpicker">
+            <p class="flabel">From</p>
+            <div class="sbox">
+              <img id="from-flag" src="https://flagcdn.com/w40/us.png" alt="" />
+              <select id="from-select"></select>
+            </div>
+          </div>
+          <button class="swap-btn" id="swap-btn">⇄</button>
+          <div class="cpicker">
+            <p class="flabel">To</p>
+            <div class="sbox">
+              <img id="to-flag" src="https://flagcdn.com/w40/in.png" alt="" />
+              <select id="to-select"></select>
+            </div>
+          </div>
+        </div>
+        <div class="result-box" id="result-box">
+          <div class="result-label" id="result-label">—</div>
+          <div class="result-main" id="result-main"></div>
+          <div class="result-cname" id="result-cname"></div>
+          <hr class="result-divider" />
+          <div class="result-inverse" id="result-inverse"></div>
+          <div class="result-time" id="result-time"></div>
+        </div>
+        <button class="convert-btn" id="convert-btn">Get Exchange Rate</button>
+        <button class="fav-star" id="fav-star-btn">☆ Save this pair</button>
+
+        <p class="stitle">Popular Pairs</p>
+        <div class="pairs-grid" id="pairs-grid"></div>
+      </div>
+
+      <!-- ═══ MULTI-CONVERT ═══ -->
+      <div class="panel" id="tab-multi">
+        <p class="flabel">Amount</p>
+        <div class="amount-wrap">
+          <input
+            type="number"
+            id="multi-amount"
+            value="1"
+            min="0.01"
+            step="any"
+            placeholder="Enter amount"
+          />
+        </div>
+        <div class="cpicker" style="margin-bottom: 1rem">
+          <p class="flabel">From</p>
+          <div class="sbox">
+            <img id="multi-flag" src="https://flagcdn.com/w40/us.png" alt="" />
+            <select id="multi-select"></select>
+          </div>
+        </div>
+        <button class="convert-btn" id="multi-btn">Convert to All</button>
+        <p class="stitle">Results</p>
+        <div class="multi-grid" id="multi-grid"></div>
+      </div>
+
+      <!-- ═══ FAVORITES ═══ -->
+      <div class="panel" id="tab-favorites">
+        <p class="stitle">Saved Pairs</p>
+        <div class="fav-list" id="fav-list"></div>
+      </div>
+
+      <!-- ═══ EXPENSES ═══ -->
+      <div class="panel" id="tab-expenses">
+        <p class="flabel" style="margin-bottom: 0.75rem">
+          Track what you spend abroad
+        </p>
+        <div class="exp-form">
+          <input
+            class="exp-input"
+            id="exp-desc"
+            type="text"
+            placeholder="Description (e.g. Hotel, Dinner)"
+          />
+          <div class="exp-row">
+            <input
+              type="number"
+              id="exp-amount"
+              placeholder="Amount"
+              min="0.01"
+              step="any"
+            />
+            <select id="exp-from"></select>
+            <select id="exp-to"></select>
+          </div>
+          <button class="exp-add-btn" id="exp-add">+ Add Expense</button>
+        </div>
+        <div class="exp-list" id="exp-list"></div>
+        <div class="exp-total" id="exp-total" style="display: none">
+          <span class="et-label">Total</span>
+          <span class="et-val" id="exp-total-val">—</span>
+        </div>
+      </div>
+
+      <!-- ═══ HISTORY ═══ -->
+      <div class="panel" id="tab-history">
+        <p class="stitle">Recent Conversions</p>
+        <div class="history-list" id="history-list"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

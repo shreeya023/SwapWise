@@ -117,7 +117,7 @@ SwapWise/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/yourusername/SwapWise.git
+git clone https://github.com/shreeya023/SwapWise.git
 ```
 
 ### 2. Open the project
